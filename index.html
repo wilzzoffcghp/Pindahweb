@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemberitahuan Pindah Domain - Digital Pedia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2ecc71;
+            --primary-dark: #27ae60;
+            --primary-light: #e8f5e9;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+            --bg-gradient: linear-gradient(135deg, #ffffff 0%, #e8f5e9 100%);
+            --shadow-soft: 0 10px 30px rgba(46, 204, 113, 0.1);
+            --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Fade-in Animation */
+        .container {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Card Style */
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(46, 204, 113, 0.15);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Branding Logo */
+        .brand-logo {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(46, 204, 113, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+        }
+
+        header h1 {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .announcement-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        /* Domain Showcase Layout */
+        .domain-box {
+            background: var(--primary-light);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .domain-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .domain-item {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+        }
+
+        .domain-old {
+            background: rgba(231, 76, 60, 0.1);
+            color: #c0392b;
+            border: 1px dashed rgba(231, 76, 60, 0.3);
+            text-decoration: line-through;
+        }
+
+        .domain-arrow {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            animation: bounceY 1.5s infinite;
+        }
+
+        .domain-new {
+            background: #ffffff;
+            color: var(--primary-dark);
+            font-weight: 600;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 15px rgba(46, 204, 113, 0.2);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            word-break: break-all;
+        }
+
+        @keyframes bounceY {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+        }
+
+        /* Copy Button */
+        .btn-copy {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-copy:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Instruction Section */
+        .instruction {
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            border-radius: 0 12px 12px 0;
+            text-align: left;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* Reasons List */
+        .reasons-box {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .reasons-box h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reasons-list {
+            list-style: none;
+        }
+
+        .reasons-list li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.4;
+        }
+
+        .reasons-list li i {
+            color: #e74c3c;
+            margin-top: 3px;
+        }
+
+        /* Support Section / CTA */
+        .support-box {
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 25px;
+        }
+
+        .support-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .btn-telegram {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #2481cc;
+            color: white;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(36, 129, 204, 0.3);
+        }
+
+        .btn-telegram:hover {
+            background: #1a67a0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(36, 129, 204, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 576px) {
+            .card {
+                padding: 50px;
+            }
+            .domain-wrapper {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            .domain-item {
+                width: 42%;
+            }
+            .domain-arrow {
+                transform: rotate(-90deg);
+                animation: bounceX 1.5s infinite;
+            }
+            @keyframes bounceX {
+                0%, 100% { transform: translateX(0) rotate(-90deg); }
+                50% { transform: translateX(5px) rotate(-90deg); }
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 999;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <div class="brand-logo">D</div>
+
+            <header>
+                <h1>Halo para pengguna payment Digital Pedia</h1>
+                <div class="announcement-title">Website Kami Telah Pindah Domain</div>
+            </header>
+
+            <div class="domain-box">
+                <div class="domain-wrapper">
+                    <div class="domain-item domain-old" title="Domain Lama">
+                        digitalpediah2h.orderhostid.my.id
+                    </div>
+                    
+                    <div class="domain-arrow">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    
+                    <div class="domain-item domain-new" title="Domain Baru">
+                        <span id="newDomain">pay.digitalpedia.web.id</span>
+                        <button class="btn-copy" onclick="copyDomain()" title="Salin Domain Baru">
+                            <i class="far fa-copy"></i> Salin
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instruction">
+                <i class="fas fa-info-circle" style="color: var(--primary-color); margin-right: 5px;"></i>
+                <strong>Instruksi:</strong> Anda cukup ganti URL di script/callbacks Anda dari domain lama ke domain baru agar transaksi H2H tetap berjalan lancar.
+            </div>
+
+            <div class="reasons-box">
+                <h3><i class="fas fa-question-circle" style="color: var(--primary-color);"></i> Mengapa Kami Pindah?</h3>
+                <ul class="reasons-list">
+                    <li><i class="fas fa-times-circle"></i> Domain lama terlalu panjang untuk diingat.</li>
+                    <li><i class="fas fa-times-circle"></i> Sulit diintegrasikan pada beberapa sistem tertentu.</li>
+                    <li><i class="fas fa-times-circle"></i> URL bisa menjadi sangat panjang jika diintegrasikan dengan parameter tambahan.</li>
+                </ul>
+            </div>
+
+            <div class="support-box">
+                <p class="support-text">Masih bingung cara ganti / integrasi? Hubungi admin Digital Pedia</p>
+                <a href="https://t.me/csdigitalpedia" target="_blank" class="btn-telegram">
+                    <i class="fab fa-telegram-plane"></i> Hubungi CS Telegram
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; <span id="year"></span> Digital Pedia Payment. All Rights Reserved.
+    </footer>
+
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle" style="color: #2ecc71;"></i> Domain baru berhasil disalin!
+    </div>
+
+    <script>
+        // Set tahun otomatis di footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Fungsi Salin Clipboard
+        function copyDomain() {
+            const domainText = document.getElementById('newDomain').innerText;
+            
+            navigator.clipboard.writeText(domainText).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                
+                // Hilangkan notifikasi setelah 3 detik
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 300);
+            }).catch(err => {
+                console.error('Gagal menyalin teks: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
